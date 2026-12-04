@@ -16,6 +16,7 @@ build/
 release/
 release-mock/
 .t3
+CLAUDE.local.md
 .idea/
 apps/web/.playwright
 apps/web/playwright-report
