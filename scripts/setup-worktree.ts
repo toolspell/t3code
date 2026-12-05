@@ -46,6 +46,14 @@ if (!projectRoot) {
   throw new Error("T3CODE_PROJECT_ROOT is not set. Run this through the t3.json setup action.");
 }
 
+// CLAUDE.local.md is gitignored, so a new worktree lacks it. Copy it before the
+// install so agents that start early already have it; keep a copy that exists.
+const localInstructions = NodePath.join(projectRoot, "CLAUDE.local.md");
+const localInstructionsCopy = NodePath.join(worktree, "CLAUDE.local.md");
+if (NodeFS.existsSync(localInstructions) && !NodeFS.existsSync(localInstructionsCopy)) {
+  NodeFS.copyFileSync(localInstructions, localInstructionsCopy);
+}
+
 // Use the shell for Windows vp shims. Unattended installs need pnpm's confirmation
 // flag and closed stdin so other prompts fail. A stale lockfile must fail, not be rewritten.
 // Pipe output so the failure marker can keep its tail.

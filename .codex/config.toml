@@ -1,0 +1,8 @@
+# Fork rules: Codex loads only AGENTS.md by name and has no imports, so this
+# hook adds AGENTS.fork.md to every session. Needs project trust and a
+# one-time hook approval per machine.
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = 'cat "$(git rev-parse --show-toplevel)/AGENTS.fork.md"'
+additionalContextLimit = 0
