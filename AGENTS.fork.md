@@ -138,6 +138,21 @@ from time to time, so each sync brings a large batch of changes. Measured on
   day). So report a bug in upstream code to Max and leave it. If it blocks
   our work, fix it with the smallest possible change.
 
+## Working with Max
+
+- Web software architect. Uses upstream T3 Code every day and knows its
+  high-level architecture. Not an upstream maintainer or contributor, so he
+  does not know the code internals, patterns and frameworks in detail.
+- Keep answers short by default. Go deeper when you ask him for a decision or
+  approval, or when a concept, pattern or framework of this codebase first
+  comes up: name the real concepts and files and say briefly what they do.
+  ADHD-friendly, but not over-simplified. The goal is that his understanding
+  of the codebase deepens over time.
+- For a complex topic, consider whether an HTML visualization in chat would
+  really help him understand it. Add one if so.
+- Be transparent: say what you decided on your own and which trade-offs you
+  saw.
+
 ## This file
 
 - Committed, so it travels with every branch, worktree and machine. Changes
